@@ -1,0 +1,28 @@
+# ---- 构建产物 ----
+backend/target/
+frontend/dist/
+frontend/node_modules/
+.vite-cache/
+
+# ---- 本地依赖与缓存 ----
+.m2repo/
+.npm-cache/
+.mysql/
+.runtime/
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- 日志 ----
+*.log
+logs/
+
+# ---- 本地临时目录 ----
+.tmp/
+
+.tmp-shots/
+.maven.log
