@@ -1,0 +1,64 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: lab-booking
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/lab_booking?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema.sql
+      continue-on-error: false
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:mapper/*.xml
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    secret: whut-lab-booking-dev-secret-key-change-me-2026-0123456789
+    expire-minutes: 480
+  policy:
+    max-advance-days: 7
+    max-duration-minutes: 240
+    max-bookings-per-day: 3
+    cancel-deadline-minutes: 60
+    checkin-open-minutes: 15
+    checkin-grace-minutes: 15
+    credit-penalty-noshow: 10
+    credit-ban-threshold: 60
+    credit-initial: 100
+  scheduler:
+    enabled: true
+    tick-millis: 60000
+
+logging:
+  level:
+    com.whut.labbooking: info
+
+# 接口文档（开发期开启；生产环境可关闭 swagger-ui）
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+  packages-to-scan: com.whut.labbooking.controller
