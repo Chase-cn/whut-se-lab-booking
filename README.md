@@ -129,21 +129,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-ps1.ps1 -Path sc
 
 ```
 main
- ├── feature/backend-core       闻照宇：骨架、实体、鉴权、设备与时段
- ├── feature/reservation-engine 闻照宇：预约状态机、冲突拦截、候补补位
- ├── feature/admin-console      周圣尧：审批、策略、统计、审计
- ├── feature/frontend-screens   陈晓阳：六屏 UI
- ├── feature/ops-and-test       岳彩祥：脚本、冒烟测试、文档
- ├── feature/student-experience 陈晓阳：收藏、进度时间线、再来一单（v1.1）
- ├── feature/reminder-appeal    方辉：提醒与违约申诉（v1.1）
- ├── feature/device-health      方辉：报修工单与维护计划（v1.1）
- ├── feature/data-insight       方辉：热力图与 CSV 导出（v1.1）
- ├── feature/role-model         方辉：角色字典与多角色账号（v1.3）
- ├── feature/role-permission    闻照宇：注解鉴权与角色调整约束（v1.3）
- ├── feature/role-ui            陈晓阳：菜单分组与路由守卫（v1.3）
- ├── feature/admin-split        周圣尧：管理台 9 页拆分（v1.3）
- ├── test/quality-unit          岳彩祥：73 例单测、运行截图、质量文档回填（质量补齐）
- ├── docs/plan                  吴明洲：项目计划（WBS / 甘特 / 里程碑）
- ├── docs/minutes               周圣尧：讨论纪要（7 次评审会）
- └── main                      吴明洲：集成提交与回归（v1.1 / v1.3 / 质量补齐）
+ ├── docs/week3-baseline    吴明洲：立项、第三周用例与规范、需求规格 v1
+ ├── docs/arch-spec         陈晓阳：架构与规范、ADR-001、第三/四周文档修订
+ ├── chore/skeleton         方辉：前后端工程骨架、数据库设计
+ ├── feat/backend-infra     闻照宇：公共响应件、16 张表、实体建模
+ ├── feat/data-access       方辉：Mapper、分页插件、冲突统计 SQL
+ ├── feat/auth              闻照宇：JWT、拦截器、登录与个人信息
+ ├── feat/device-slot       岳彩祥：设备台账、时段离散化
+ ├── feat/booking-core      闻照宇：预约规则、建单、状态机、种子数据
+ ├── feat/frontend-base     陈晓阳：应用布局、设备发现与详情页
+ ├── docs/sdd-prep          吴明洲：第五周 SDD 预备文档、策略中心、权限设计
+ ├── feat/notify-waitlist   方辉：通知中心、候补队列与补位
+ ├── feat/scheduler-appeal  吴明洲：到期提醒、未到扫描、违约申诉
+ ├── feat/stats-maintenance 岳彩祥：统计与热力图、维护/报修、收藏、管理台页
+ ├── feat/roles-admin       吴明洲：角色表与多身份、注解鉴权、用户与审计
+ ├── test/quality           周圣尧：73 例单测、CI、覆盖率、测试与质量报告
+ ├── docs/delivery          周圣尧：计划/纪要/变更/风险/台账/手册/答辩
+ ├── docs/api-contract      吴明洲：OpenAPI 契约、README、运维脚本
+ ├── chore/release          方辉：运行截图、RTM、部署手册与验收记录
+ └── main                   集成提交与回归（v1.4.0）
 ```
+
+共 18 条功能/文档分支 + 3 条子分支（`feat/vite-skeleton`、`feat/student-pages`、`feat/router-split`，父分支内部的二次评审），全部以 `--no-ff` 合入上一级分支或 `main`（21 次合并提交），合并人一律不是该分支作者；7 个里程碑 tag：`v0.1.0`（骨架）、`v0.3.0`（MVP）、`v0.5.0`（策略闭环）、`v0.8.0`（角色体系）、`v1.0.0`（质量门禁）、`v1.1.0`（交付文档）、`v1.4.0`（全量验收）。
