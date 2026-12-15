@@ -7,8 +7,18 @@ frontend/node_modules/
 # ---- 本地依赖与缓存 ----
 .m2repo/
 .npm-cache/
-.mysql/
 .runtime/
+
+# ---- 演示数据库快照 ----
+# .mysql/data 是带预置模拟数据的 MySQL 8.4 数据目录快照，纳入版本管理；
+# 运行期产生的日志、PID 与临时表空间不入库。
+.mysql/*.log
+.mysql/*.err
+.mysql/*.pid
+.mysql/data/*.err
+.mysql/data/*.pid
+.mysql/data/ibtmp1
+.mysql/data/#innodb_temp/
 
 # ---- IDE / 系统 ----
 .idea/
