@@ -5,3 +5,6 @@
 *.jpg binary
 *.jar binary
 *.zstd binary
+
+# MySQL 数据目录快照整体按二进制保存，禁止换行符转换
+.mysql/** -text
